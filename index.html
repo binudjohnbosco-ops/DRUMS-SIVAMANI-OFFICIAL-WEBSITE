@@ -2774,45 +2774,76 @@ main,header,footer,section,article,nav,.shell,.section{max-width:100%}
     const card = document.getElementById("website-like-widget");
     if (!card || card.dataset.dragReady === "yes") return;
     card.dataset.dragReady = "yes";
-    let dragging = false, pointerId = null, startX = 0, startY = 0, originX = 0, originY = 0;
+    let dragging = false, pointerId = null, touchId = null;
+    let startX = 0, startY = 0, originX = 0, originY = 0;
 
-    card.addEventListener("pointerdown", (event) => {
-      if (event.button !== undefined && event.button !== 0) return;
-      const target = event.target instanceof Element ? event.target : null;
-      if (target && target.closest("#website-like-button, a, input, select, textarea")) return;
+    const begin = (x, y) => {
       const rect = card.getBoundingClientRect();
       dragging = true;
-      pointerId = event.pointerId;
-      startX = event.clientX;
-      startY = event.clientY;
-      originX = rect.left;
-      originY = rect.top;
-      card.style.right = "auto";
-      card.style.bottom = "auto";
-      card.style.left = originX + "px";
-      card.style.top = originY + "px";
+      startX = x; startY = y; originX = rect.left; originY = rect.top;
+      card.style.right = "auto"; card.style.bottom = "auto";
+      card.style.left = originX + "px"; card.style.top = originY + "px";
       card.style.cursor = "grabbing";
+    };
+    const move = (x, y) => {
+      if (!dragging) return;
+      const maxX = Math.max(0, window.innerWidth - card.offsetWidth);
+      const maxY = Math.max(0, window.innerHeight - card.offsetHeight);
+      card.style.left = Math.max(0, Math.min(maxX, originX + x - startX)) + "px";
+      card.style.top = Math.max(0, Math.min(maxY, originY + y - startY)) + "px";
+    };
+    const stop = () => {
+      dragging = false; pointerId = null; touchId = null;
+      card.style.cursor = "grab";
+    };
+    const excluded = target => target instanceof Element &&
+      !!target.closest("#website-like-button, a, input, select, textarea");
+
+    card.addEventListener("pointerdown", event => {
+      if (event.pointerType === "touch") return;
+      if (event.button !== undefined && event.button !== 0) return;
+      if (excluded(event.target)) return;
+      pointerId = event.pointerId;
+      begin(event.clientX, event.clientY);
       try { card.setPointerCapture(pointerId); } catch (_) {}
       event.preventDefault();
     });
-
-    card.addEventListener("pointermove", (event) => {
+    card.addEventListener("pointermove", event => {
       if (!dragging || event.pointerId !== pointerId) return;
-      const maxX = Math.max(0, window.innerWidth - card.offsetWidth);
-      const maxY = Math.max(0, window.innerHeight - card.offsetHeight);
-      card.style.left = Math.max(0, Math.min(maxX, originX + event.clientX - startX)) + "px";
-      card.style.top = Math.max(0, Math.min(maxY, originY + event.clientY - startY)) + "px";
+      move(event.clientX, event.clientY);
+    });
+    card.addEventListener("pointerup", event => {
+      if (event.pointerId === pointerId) stop();
+    });
+    card.addEventListener("pointercancel", stop);
+    card.addEventListener("lostpointercapture", () => {
+      if (pointerId !== null) stop();
     });
 
-    const stop = (event) => {
-      if (!dragging || (event && event.pointerId !== pointerId)) return;
-      dragging = false;
-      pointerId = null;
-      card.style.cursor = "grab";
-    };
-    card.addEventListener("pointerup", stop);
-    card.addEventListener("pointercancel", stop);
-    card.addEventListener("lostpointercapture", stop);
+    card.addEventListener("touchstart", event => {
+      if (excluded(event.target) || !event.changedTouches.length) return;
+      const touch = event.changedTouches[0];
+      touchId = touch.identifier;
+      begin(touch.clientX, touch.clientY);
+      event.preventDefault();
+    }, { passive: false });
+    document.addEventListener("touchmove", event => {
+      if (!dragging || touchId === null) return;
+      for (const touch of event.changedTouches) {
+        if (touch.identifier === touchId) {
+          move(touch.clientX, touch.clientY);
+          event.preventDefault();
+          break;
+        }
+      }
+    }, { passive: false });
+    document.addEventListener("touchend", event => {
+      if (touchId === null) return;
+      for (const touch of event.changedTouches) {
+        if (touch.identifier === touchId) { stop(); break; }
+      }
+    });
+    document.addEventListener("touchcancel", stop);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
