@@ -142,6 +142,54 @@
             gap: 22px;
         }
 
+        /* Circular logo with a rotating neon border */
+        .header-logo-wrap {
+            position: relative;
+            isolation: isolate;
+            flex: 0 0 60px;
+            width: 60px;
+            height: 60px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+        }
+
+        .header-logo-wrap::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                #00f5ff,
+                #7cff6b,
+                #d6ad65,
+                #ff35d3,
+                #00f5ff
+            );
+            animation: headerLogoNeonSpin 3.2s linear infinite;
+            box-shadow: 0 0 8px rgba(0,245,255,.75), 0 0 18px rgba(0,245,255,.45);
+        }
+
+        .header-logo-wrap img {
+            display: block;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #101820;
+            background: #101820;
+        }
+
+        @keyframes headerLogoNeonSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .header-logo-wrap::before { animation: none; }
+        }
+
         .brand {
             font-size: 12px;
             font-weight: 800;
@@ -1342,7 +1390,7 @@ table { max-width:100%; }
 
     <header class="site-header" style="background-color:lightgray;">
         <div class="shell top">
-            <img src="./siv own mus.avif" alt="">
+            <span class="header-logo-wrap"><img src="./siv own mus.avif" alt="Drums Sivamani logo"></span>
             <a class="brand" href="#home" aria-label="Drums Sivamani Milana 2 home">DRUMS SIVAMANI <span>MILANA 2 WEBSITE</span></a>
             <nav class="nav" id="nav" aria-label="Main navigation">
                 <a href="#story" style="border-radius: 10px;">The Artist</a>
