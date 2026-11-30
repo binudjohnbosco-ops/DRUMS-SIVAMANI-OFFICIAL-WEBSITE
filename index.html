@@ -2971,13 +2971,12 @@ main,header,footer,section,article,nav,.shell,.section{max-width:100%}
   }
   @media (max-width: 680px) {
     #gallery .gallery-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      height: 560px;
-      gap: 10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      height: 500px;
+      gap: 8px;
     }
     #gallery .gallery-track { gap: 10px; }
-    #gallery .gallery-grid img { height: 170px !important; }
-    #gallery .gallery-column:nth-child(3) { display: none; }
+    #gallery .gallery-grid img { height: 145px !important; }
   }
   @media (prefers-reduced-motion: reduce) {
     #gallery .gallery-track { animation: none !important; }
