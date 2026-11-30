@@ -153,18 +153,16 @@
             color: var(--green);
         }
 
-        /* Bright rotating neon ring around the Development section image */
+        /* Clean circular image with a bright rotating neon rim */
         .development-image-neon-wrap {
             position: relative !important;
             isolation: isolate;
-            flex: 0 1 400px !important;
-            width: min(100%, 400px) !important;
-            min-width: 0 !important;
-            max-width: 400px !important;
-            aspect-ratio: 1 / 1;
-            height: auto;
-            padding: 0 !important;
+            flex: 0 0 400px !important;
+            width: 400px !important;
+            height: 400px !important;
+            max-width: 100% !important;
             border-radius: 50%;
+            padding: 0 !important;
             background: transparent !important;
             box-shadow: none !important;
         }
@@ -175,21 +173,17 @@
             inset: 0;
             border-radius: 50%;
             background: conic-gradient(
-                #00f5ff 0deg,
-                #00f5ff 65deg,
-                #8b5cff 125deg,
-                #ff35d3 190deg,
-                #ffe36e 255deg,
-                #00f5ff 320deg,
-                #00f5ff 360deg
+                #00f5ff 0deg, #00f5ff 55deg,
+                #8b5cff 120deg, #ff35d3 185deg,
+                #ffe36e 250deg, #00f5ff 320deg, #00f5ff 360deg
             );
-            animation: developmentNeonRotate 2.4s linear infinite;
-            box-shadow: 0 0 9px #00f5ff, 0 0 20px rgba(0,245,255,.9), 0 0 38px rgba(255,53,211,.48);
+            animation: developmentNeonRotate 3s linear infinite;
+            box-shadow: 0 0 8px #00f5ff, 0 0 18px rgba(0,245,255,.8), 0 0 30px rgba(255,53,211,.38);
         }
         .development-image-neon-wrap a {
             position: absolute;
             z-index: 1;
-            inset: 5px;
+            inset: 6px;
             display: block;
             overflow: hidden;
             border: 2px solid #101820;
@@ -199,16 +193,26 @@
         .development-image-neon-wrap .development-image {
             display: block;
             width: 100% !important;
-            max-width: none !important;
             height: 100% !important;
+            max-width: none !important;
             max-height: none !important;
-            aspect-ratio: 1 / 1;
             object-fit: cover;
+            object-position: 25% center;
             border-radius: 50%;
             margin: 0 !important;
+            box-shadow: none !important;
         }
         @keyframes developmentNeonRotate {
             to { transform: rotate(360deg); }
+        }
+        @media (max-width: 680px) {
+            .development-image-neon-wrap {
+                flex-basis: min(82vw, 320px) !important;
+                width: min(82vw, 320px) !important;
+                height: min(82vw, 320px) !important;
+                max-width: 100% !important;
+                margin-inline: auto;
+            }
         }
         @media (prefers-reduced-motion: reduce) {
             .development-image-neon-wrap::before { animation: none; }
