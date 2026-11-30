@@ -153,6 +153,41 @@
             color: var(--green);
         }
 
+        /* Rotating neon ring around the Development section image */
+        .development-image-neon-wrap {
+            position: relative;
+            isolation: isolate;
+            flex: 1;
+            min-width: 280px;
+            max-width: 700px;
+            padding: 5px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #00f5ff, #8b5cff, #ff35d3, #d6ad65, #00f5ff);
+            animation: developmentNeonRotate 3.5s linear infinite;
+            box-shadow: 0 0 10px rgba(0,245,255,.65), 0 0 24px rgba(139,92,255,.38);
+        }
+        .development-image-neon-wrap a {
+            display: block;
+            overflow: hidden;
+            border-radius: 50%;
+            background: #101820;
+        }
+        .development-image-neon-wrap .development-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        @keyframes developmentNeonRotate {
+            to { filter: hue-rotate(360deg); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .development-image-neon-wrap { animation: none; }
+        }
+
         .nav {
             display: flex;
             align-items: center;
@@ -1989,12 +2024,11 @@ table { max-width:100%; }
                     <h2>On finding<br>music everywhere.</h2>
                 </div>
 
-                <div style="flex: 1; min-width: 280px; max-width: 700px;">
+                <div class="development-image-neon-wrap">
                     <a href="https://www.sivamani.in/" target="_blank" rel="noopener noreferrer"
                         title="Visit Drums Sivamani's official website">
                         <img class="development-image" src="./siv own mus.avif"
-                            alt="Drums Sivamani and his musical world" loading="lazy"
-                            style="width: 100%; height: auto; max-height: 400px; object-fit: cover; display: block;">
+                            alt="Drums Sivamani and his musical world" loading="lazy">
                     </a>
                 </div>
             </div>
