@@ -2717,6 +2717,10 @@ main,header,footer,section,article,nav,.shell,.section{max-width:100%}
 
 <script id="website-like-firebase">
 (() => {
+  // Avoid attaching duplicate listeners if this script is accidentally included twice.
+  if (window.__sivamaniWebsiteLikeInitialized) return;
+  window.__sivamaniWebsiteLikeInitialized = true;
+
   const config = {
     apiKey: "AIzaSyBhhV84eblL1753DI1HQlY5Ykr_pz5kp1w",
     authDomain: "sivamani-birthday-wishes.firebaseapp.com",
@@ -2726,6 +2730,7 @@ main,header,footer,section,article,nav,.shell,.section{max-width:100%}
     appId: "1:918528821285:web:eb78c229b9332e0d04d7cc",
     measurementId: "G-8LGHZZRX19"
   };
+
   const button = document.getElementById("website-like-button");
   const count = document.getElementById("website-like-count");
   const status = document.getElementById("website-like-status");
@@ -2734,61 +2739,78 @@ main,header,footer,section,article,nav,.shell,.section{max-width:100%}
   const loadScript = src => new Promise((resolve, reject) => {
     const script = document.createElement("script");
     script.src = src;
+    script.async = true;
     script.onload = resolve;
-    script.onerror = () => reject(new Error("Could not load Firebase"));
+    script.onerror = () => reject(new Error("Firebase library failed to load"));
     document.head.appendChild(script);
   });
 
   (async () => {
     try {
-      await Promise.all([
-        loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"),
-        loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"),
-        loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js")
-      ]);
+      // Load in dependency order: Firebase App first, then Auth and Firestore.
+      await loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js");
+      await loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js");
+      await loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js");
+
+      if (!window.firebase) throw new Error("Firebase did not initialize");
       if (!firebase.apps.length) firebase.initializeApp(config);
+
       const auth = firebase.auth();
       await auth.signInAnonymously();
+
       const db = firebase.firestore();
       const likes = db.collection("websiteLikes");
-      const myLike = likes.doc(auth.currentUser.uid);
+      const uid = auth.currentUser && auth.currentUser.uid;
+      if (!uid) throw new Error("Anonymous sign-in did not return a user");
+
+      const myLike = likes.doc(uid);
       let liked = false;
       let saving = false;
+      let snapshotReady = false;
+
+      button.disabled = true;
+      status.textContent = "Connecting live likes…";
 
       likes.onSnapshot(snapshot => {
-        liked = snapshot.docs.some(doc => doc.id === auth.currentUser.uid);
+        liked = snapshot.docs.some(doc => doc.id === uid);
         count.textContent = (67569 + snapshot.size).toLocaleString("en-IN");
         button.textContent = liked ? "♥ Liked" : "♡ Like this website";
         button.classList.toggle("is-liked", liked);
         button.setAttribute("aria-pressed", String(liked));
+        snapshotReady = true;
         button.disabled = liked || saving;
-        status.textContent = liked ? "Thank you for liking this website!" : "Live count · shared with everyone";
+        status.textContent = liked
+          ? "Thank you for liking this website!"
+          : "Live count · shared with everyone";
       }, error => {
-        count.textContent = "67,569+";
         button.disabled = true;
-        status.textContent = "Live likes unavailable: " + (error.code || error.message || "Firestore error");
+        status.textContent = "Live likes unavailable. Please check the Firebase connection.";
+        console.error("Website like count listener:", error);
       });
 
       button.addEventListener("click", async () => {
-        if (liked || saving) return;
+        if (!snapshotReady || liked || saving) return;
         saving = true;
         button.disabled = true;
         status.textContent = "Saving your like…";
+
         try {
           await myLike.set({
-            uid: auth.currentUser.uid,
+            uid,
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
           });
+          // The live listener will update the count and button state.
         } catch (error) {
           saving = false;
           button.disabled = false;
-          status.textContent = "Like could not be saved: " + (error.code || error.message || "Firestore error");
+          status.textContent = "Could not save your like. Please try again.";
+          console.error("Website like save:", error);
         }
       });
     } catch (error) {
-      count.textContent = "67,569+";
       button.disabled = true;
-      status.textContent = "Could not connect to live likes. Please try again later.";
+      status.textContent = "Like button temporarily unavailable. Please try again later.";
+      console.error("Website like setup:", error);
     }
   })();
 })();
