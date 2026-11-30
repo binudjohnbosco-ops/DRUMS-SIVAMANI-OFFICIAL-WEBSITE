@@ -153,7 +153,7 @@
             color: var(--green);
         }
 
-        /* Clean circular image with a bright rotating neon rim */
+        /* Centered Development artwork on a clean white circle, with brand-colour neon */
         .development-image-neon-wrap {
             position: relative !important;
             isolation: isolate;
@@ -163,7 +163,7 @@
             max-width: 100% !important;
             border-radius: 50%;
             padding: 0 !important;
-            background: transparent !important;
+            background: #ffffff !important;
             box-shadow: none !important;
         }
         .development-image-neon-wrap::before {
@@ -173,22 +173,28 @@
             inset: 0;
             border-radius: 50%;
             background: conic-gradient(
-                #00f5ff 0deg, #00f5ff 55deg,
-                #8b5cff 120deg, #ff35d3 185deg,
-                #ffe36e 250deg, #00f5ff 320deg, #00f5ff 360deg
+                #d6ad65 0deg,
+                #f4dfb0 75deg,
+                #ffffff 135deg,
+                #d6ad65 205deg,
+                #101820 270deg,
+                #d6ad65 330deg,
+                #d6ad65 360deg
             );
-            animation: developmentNeonRotate 3s linear infinite;
-            box-shadow: 0 0 8px #00f5ff, 0 0 18px rgba(0,245,255,.8), 0 0 30px rgba(255,53,211,.38);
+            animation: developmentNeonRotate 3.2s linear infinite;
+            box-shadow: 0 0 8px rgba(214,173,101,.85), 0 0 18px rgba(214,173,101,.58), 0 0 30px rgba(16,24,32,.22);
         }
         .development-image-neon-wrap a {
             position: absolute;
             z-index: 1;
-            inset: 6px;
-            display: block;
+            inset: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             overflow: hidden;
-            border: 2px solid #101820;
+            border: 2px solid #f4dfb0;
             border-radius: 50%;
-            background: #101820;
+            background: #ffffff !important;
         }
         .development-image-neon-wrap .development-image {
             display: block;
@@ -196,9 +202,10 @@
             height: 100% !important;
             max-width: none !important;
             max-height: none !important;
-            object-fit: cover;
-            object-position: 25% center;
+            object-fit: contain !important;
+            object-position: center center !important;
             border-radius: 50%;
+            background: #ffffff !important;
             margin: 0 !important;
             box-shadow: none !important;
         }
