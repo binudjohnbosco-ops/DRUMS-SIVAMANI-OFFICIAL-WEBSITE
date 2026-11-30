@@ -153,39 +153,65 @@
             color: var(--green);
         }
 
-        /* Rotating neon ring around the Development section image */
+        /* Bright rotating neon ring around the Development section image */
         .development-image-neon-wrap {
-            position: relative;
+            position: relative !important;
             isolation: isolate;
-            flex: 1;
-            min-width: 280px;
-            max-width: 700px;
-            padding: 5px;
+            flex: 0 1 400px !important;
+            width: min(100%, 400px) !important;
+            min-width: 0 !important;
+            max-width: 400px !important;
+            aspect-ratio: 1 / 1;
+            height: auto;
+            padding: 0 !important;
             border-radius: 50%;
-            background: conic-gradient(from 0deg, #00f5ff, #8b5cff, #ff35d3, #d6ad65, #00f5ff);
-            animation: developmentNeonRotate 3.5s linear infinite;
-            box-shadow: 0 0 10px rgba(0,245,255,.65), 0 0 24px rgba(139,92,255,.38);
+            background: transparent !important;
+            box-shadow: none !important;
+        }
+        .development-image-neon-wrap::before {
+            content: "";
+            position: absolute;
+            z-index: 0;
+            inset: 0;
+            border-radius: 50%;
+            background: conic-gradient(
+                #00f5ff 0deg,
+                #00f5ff 65deg,
+                #8b5cff 125deg,
+                #ff35d3 190deg,
+                #ffe36e 255deg,
+                #00f5ff 320deg,
+                #00f5ff 360deg
+            );
+            animation: developmentNeonRotate 2.4s linear infinite;
+            box-shadow: 0 0 9px #00f5ff, 0 0 20px rgba(0,245,255,.9), 0 0 38px rgba(255,53,211,.48);
         }
         .development-image-neon-wrap a {
+            position: absolute;
+            z-index: 1;
+            inset: 5px;
             display: block;
             overflow: hidden;
+            border: 2px solid #101820;
             border-radius: 50%;
             background: #101820;
         }
         .development-image-neon-wrap .development-image {
             display: block;
-            width: 100%;
-            height: auto;
-            max-height: 400px;
+            width: 100% !important;
+            max-width: none !important;
+            height: 100% !important;
+            max-height: none !important;
             aspect-ratio: 1 / 1;
             object-fit: cover;
             border-radius: 50%;
+            margin: 0 !important;
         }
         @keyframes developmentNeonRotate {
-            to { filter: hue-rotate(360deg); }
+            to { transform: rotate(360deg); }
         }
         @media (prefers-reduced-motion: reduce) {
-            .development-image-neon-wrap { animation: none; }
+            .development-image-neon-wrap::before { animation: none; }
         }
 
         .nav {
