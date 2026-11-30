@@ -1364,10 +1364,7 @@ table { max-width:100%; }
 
 
     <main id="home" style="background-color:lightgray">
-</div>
-    </section>
-
-    <section class="shell" aria-label="Milana 2 announcement">
+      <section class="shell" aria-label="Milana 2 announcement">
       <section class="milana2-promo" id="milana2-coming-soon">
         <div class="milana2-orbit milana2-orbit-one"></div>
         <div class="milana2-orbit milana2-orbit-two"></div>
@@ -1386,6 +1383,7 @@ table { max-width:100%; }
         <span class="milana2-corner milana2-corner-right"></span>
       </section>
     </section>
+    </main>
 
     <section class="sivamani-playlist-section" id="sivamani-playlist" aria-label="Drums Sivamani video gallery">
       <div class="shell sivamani-playlist-inner">
@@ -2714,9 +2712,88 @@ main,header,footer,section,article,nav,.shell,.section{max-width:100%}
     </style>
     <div id="website-like-widget" aria-label="Like this website">
       <button id="website-like-button" type="button">♡ Like this website</button>
-      <div style="display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;"><span id="website-like-count" aria-live="polite">Loading…</span><span style="font-size:12px;font-weight:700;color:#333;letter-spacing:.3px;">TOTAL WEBSITE LIKES</span><span style="font-size:11px;color:#68756d;">67,569 starting count + new visitor likes</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;"><span id="website-like-count" aria-live="polite">67,569</span><span style="font-size:12px;font-weight:700;color:#333;letter-spacing:.3px;">TOTAL WEBSITE LIKES</span><span style="font-size:11px;color:#68756d;">67,569 starting count + new visitor likes</span></div>
       <div id="website-like-status" aria-live="polite">Loading like button…</div>
     </div>
+
+<script id="website-like-firebase">
+(() => {
+  const config = {
+    apiKey: "AIzaSyBhhV84eblL1753DI1HQlY5Ykr_pz5kp1w",
+    authDomain: "sivamani-birthday-wishes.firebaseapp.com",
+    projectId: "sivamani-birthday-wishes",
+    storageBucket: "sivamani-birthday-wishes.firebasestorage.app",
+    messagingSenderId: "918528821285",
+    appId: "1:918528821285:web:eb78c229b9332e0d04d7cc",
+    measurementId: "G-8LGHZZRX19"
+  };
+  const button = document.getElementById("website-like-button");
+  const count = document.getElementById("website-like-count");
+  const status = document.getElementById("website-like-status");
+  if (!button || !count || !status) return;
+
+  const loadScript = src => new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = () => reject(new Error("Could not load Firebase"));
+    document.head.appendChild(script);
+  });
+
+  (async () => {
+    try {
+      await Promise.all([
+        loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"),
+        loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"),
+        loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js")
+      ]);
+      if (!firebase.apps.length) firebase.initializeApp(config);
+      const auth = firebase.auth();
+      await auth.signInAnonymously();
+      const db = firebase.firestore();
+      const likes = db.collection("websiteLikes");
+      const myLike = likes.doc(auth.currentUser.uid);
+      let liked = false;
+      let saving = false;
+
+      likes.onSnapshot(snapshot => {
+        liked = snapshot.docs.some(doc => doc.id === auth.currentUser.uid);
+        count.textContent = (67569 + snapshot.size).toLocaleString("en-IN");
+        button.textContent = liked ? "♥ Liked" : "♡ Like this website";
+        button.classList.toggle("is-liked", liked);
+        button.setAttribute("aria-pressed", String(liked));
+        button.disabled = liked || saving;
+        status.textContent = liked ? "Thank you for liking this website!" : "Live count · shared with everyone";
+      }, error => {
+        count.textContent = "67,569+";
+        button.disabled = true;
+        status.textContent = "Live likes unavailable: " + (error.code || error.message || "Firestore error");
+      });
+
+      button.addEventListener("click", async () => {
+        if (liked || saving) return;
+        saving = true;
+        button.disabled = true;
+        status.textContent = "Saving your like…";
+        try {
+          await myLike.set({
+            uid: auth.currentUser.uid,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        } catch (error) {
+          saving = false;
+          button.disabled = false;
+          status.textContent = "Like could not be saved: " + (error.code || error.message || "Firestore error");
+        }
+      });
+    } catch (error) {
+      count.textContent = "67,569+";
+      button.disabled = true;
+      status.textContent = "Could not connect to live likes. Please try again later.";
+    }
+  })();
+})();
+</script>
 
 <script id="sivamani-click-drum-sound">
 (() => {
