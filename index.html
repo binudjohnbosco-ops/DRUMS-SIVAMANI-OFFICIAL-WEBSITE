@@ -2756,14 +2756,14 @@ main,header,footer,section,article,nav,.shell,.section{max-width:100%}
 </style>
 
 <style id="website-like-widget-style">
-      #website-like-widget{position:fixed!important;inset:22px 22px auto auto!important;right:22px!important;top:22px!important;bottom:auto!important;margin:0!important;transform:none!important;z-index:2147483647!important;isolation:isolate!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:14px 16px;border-radius:18px;background:#fff;box-shadow:0 5px 24px rgba(0,0,0,.24);border:1px solid #bfc8c3;text-align:center;min-width:190px;max-width:230px;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+      #website-like-widget{position:fixed!important;right:22px!important;top:22px!important;bottom:auto!important;margin:0!important;transform:none!important;cursor:grab!important;touch-action:pan-x pan-y!important;user-select:none!important;z-index:2147483647!important;isolation:isolate!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:14px 16px;border-radius:18px;background:#fff;box-shadow:0 5px 24px rgba(0,0,0,.24);border:1px solid #bfc8c3;text-align:center;min-width:190px;max-width:230px;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
       #website-like-widget, #website-like-widget *{pointer-events:auto!important;cursor:auto!important}
       #website-like-button{position:relative;z-index:1;pointer-events:auto!important;border:0;border-radius:999px;padding:11px 18px;background:#28765c;color:#fff;font-weight:700;font-size:14px;cursor:pointer!important;white-space:nowrap}
       #website-like-button:disabled{opacity:.85;cursor:default}
       #website-like-button.is-liked{background:#b8325b}
       #website-like-count{display:block!important;visibility:visible!important;opacity:1!important;font-weight:900!important;color:#111!important;font-size:30px!important;line-height:1.15;min-height:35px;text-align:center}
       #website-like-status{display:block;visibility:visible!important;opacity:1!important;font-size:11px;color:#444;max-width:190px}
-      @media(max-width:600px){#website-like-widget{inset:12px 12px auto auto!important;right:12px!important;top:12px!important;bottom:auto!important;padding:9px 10px}#website-like-button{padding:9px 13px;font-size:12px}}
+      @media(max-width:600px){#website-like-widget{right:12px!important;top:12px!important;bottom:auto!important;padding:9px 10px}#website-like-button{padding:9px 13px;font-size:12px}}
     </style>
     <div id="website-like-widget" aria-label="Like this website">
       <button id="website-like-button" type="button">♡ Like this website</button>
@@ -2773,14 +2773,55 @@ main,header,footer,section,article,nav,.shell,.section{max-width:100%}
 
 <script id="pin-website-like-widget">
 (() => {
-  const pinLikeWidget = () => {
+  const setupDraggableLikeWidget = () => {
     const widget = document.getElementById("website-like-widget");
-    if (widget && widget.parentElement !== document.documentElement) {
+    if (!widget || widget.dataset.dragReady === "yes") return;
+    if (widget.parentElement !== document.documentElement) {
       document.documentElement.appendChild(widget);
     }
+    widget.dataset.dragReady = "yes";
+    widget.style.position = "fixed";
+    widget.style.right = "22px";
+    widget.style.top = "22px";
+    widget.style.left = "auto";
+    widget.style.bottom = "auto";
+    widget.style.cursor = "grab";
+    let startX = 0, startY = 0, startLeft = 0, startTop = 0, dragging = false;
+    widget.addEventListener("pointerdown", event => {
+      if (event.target.closest("button, a, input, select, textarea")) return;
+      const rect = widget.getBoundingClientRect();
+      startX = event.clientX;
+      startY = event.clientY;
+      startLeft = rect.left;
+      startTop = rect.top;
+      dragging = true;
+      widget.style.cursor = "grabbing";
+      event.preventDefault();
+    });
+    window.addEventListener("pointermove", event => {
+      if (!dragging) return;
+      const maxLeft = Math.max(0, window.innerWidth - widget.offsetWidth);
+      const maxTop = Math.max(0, window.innerHeight - widget.offsetHeight);
+      const nextLeft = Math.min(maxLeft, Math.max(0, startLeft + event.clientX - startX));
+      const nextTop = Math.min(maxTop, Math.max(0, startTop + event.clientY - startY));
+      widget.style.left = nextLeft + "px";
+      widget.style.top = nextTop + "px";
+      widget.style.right = "auto";
+      widget.style.bottom = "auto";
+    });
+    const stopDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      widget.style.cursor = "grab";
+    };
+    window.addEventListener("pointerup", stopDrag);
+    window.addEventListener("pointercancel", stopDrag);
   };
-  pinLikeWidget();
-  window.addEventListener("DOMContentLoaded", pinLikeWidget, { once: true });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupDraggableLikeWidget, { once: true });
+  } else {
+    setupDraggableLikeWidget();
+  }
 })();
 </script>
 
