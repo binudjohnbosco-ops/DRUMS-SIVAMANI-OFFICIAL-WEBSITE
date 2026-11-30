@@ -2120,23 +2120,31 @@ table { max-width:100%; }
     
 </main>
 
-    <footer class="shell footer">
-        <p style="color:#28765c;">©Sivamani © Copyright 2026. All Rights Reserved</p>
-        <img src="./john%202.jpeg" alt="Website developer" width="60" height="60"
-            style="width:60px;height:60px;object-fit:cover;border-radius:10px;display:block;margin:0 auto 12px;">
-        <h4 style="padding-left: 50px;"><strong>
-                site developed by <a href="https://www.instagram.com/d_john_bosco/" target="_blank" rel="noopener noreferrer">BINU.D. JOHN
-                    BOSCO</a>
-                <br>
-                contact; <a href="tel:9361901887">93619 01887</a>
-                <br>
-                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=binudjohnbosco@gmail.com" target="_blank"
-                    rel="noopener noreferrer">
-                    binudjohnbosco@gmail.com
-                </a>
-            </strong>
-        </h4>
-    </footer>
+    <style id="developer-footer-card-style">
+.footer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:42px 0 30px;text-align:center}
+.developer-footer-card{width:min(100%,520px);display:flex;align-items:center;gap:22px;padding:22px;border:1px solid rgba(40,118,92,.22);border-radius:22px;background:linear-gradient(135deg,#fff 0%,#f4f7f2 100%);box-shadow:0 14px 38px rgba(23,39,32,.13);text-align:left}
+.developer-footer-card img{width:112px;height:112px;flex:0 0 112px;object-fit:cover;object-position:center;border-radius:18px;border:3px solid #fff;box-shadow:0 5px 18px rgba(23,39,32,.18)}
+.developer-footer-details{min-width:0}
+.developer-footer-label{display:block;margin-bottom:5px;color:#28765c;font:700 10px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase}
+.developer-footer-details h4{margin:0 0 9px;padding:0!important;color:#172720;font:700 16px/1.4 "Manrope",Arial,sans-serif}
+.developer-footer-details p{margin:5px 0 0;color:#536259;font:500 12px/1.6 "Manrope",Arial,sans-serif;letter-spacing:0;overflow-wrap:anywhere}
+.developer-footer-details a{color:#28765c;font-weight:700}
+.developer-footer-details a:hover{color:#b78b62;text-decoration:underline}
+.footer-copyright{margin:0;color:#28765c;font:10px "DM Mono",monospace;letter-spacing:.08em;text-align:center}
+@media(max-width:480px){.developer-footer-card{gap:14px;padding:16px;border-radius:18px}.developer-footer-card img{width:92px;height:92px;flex-basis:92px;border-radius:15px}.developer-footer-details h4{font-size:14px}.developer-footer-details p{font-size:11px}}
+</style>
+<footer class="shell footer">
+<div class="developer-footer-card">
+<img src="./john%202.jpeg" alt="Website developer Binu D. John Bosco" width="112" height="112" loading="lazy">
+<div class="developer-footer-details">
+<span class="developer-footer-label">Website Developer</span>
+<h4><a href="https://www.instagram.com/d_john_bosco/" target="_blank" rel="noopener noreferrer">BINU D. JOHN BOSCO</a></h4>
+<p>Phone: <a href="tel:9361901887">93619 01887</a></p>
+<p><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=binudjohnbosco@gmail.com" target="_blank" rel="noopener noreferrer">binudjohnbosco@gmail.com</a></p>
+</div>
+</div>
+<p class="footer-copyright">© Sivamani © Copyright 2026. All Rights Reserved</p>
+</footer>
 
     <script>
         "use strict";
