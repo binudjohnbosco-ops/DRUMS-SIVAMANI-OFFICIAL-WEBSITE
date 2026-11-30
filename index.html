@@ -2756,18 +2756,68 @@ main,header,footer,section,article,nav,.shell,.section{max-width:100%}
 </style>
 
 <style id="website-like-widget-style">
-      #website-like-widget{position:fixed!important;right:22px!important;bottom:22px!important;top:auto!important;left:auto!important;margin:0!important;transform:none!important;cursor:grab!important;touch-action:none!important;user-select:none!important;z-index:2147483647!important;isolation:isolate!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:14px 16px;border-radius:18px;background:#fff;box-shadow:0 5px 24px rgba(0,0,0,.24);border:1px solid #bfc8c3;text-align:center;min-width:190px;max-width:230px;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+      #website-like-widget{position:fixed;right:22px;bottom:22px;top:auto;left:auto;margin:0!important;transform:none!important;cursor:grab!important;touch-action:none!important;user-select:none!important;z-index:2147483647!important;isolation:isolate!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:14px 16px;border-radius:18px;background:#fff;box-shadow:0 5px 24px rgba(0,0,0,.24);border:1px solid #bfc8c3;text-align:center;min-width:190px;max-width:230px;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
       #website-like-widget, #website-like-widget *{pointer-events:auto!important;cursor:auto!important}
       #website-like-button{position:relative;z-index:1;pointer-events:auto!important;border:0;border-radius:999px;padding:11px 18px;background:#28765c;color:#fff;font-weight:700;font-size:14px;cursor:pointer!important;white-space:nowrap}
       #website-like-button:disabled{opacity:.85;cursor:default}
       #website-like-button.is-liked{background:#b8325b}
       #website-like-count{display:block!important;visibility:visible!important;opacity:1!important;font-weight:900!important;color:#111!important;font-size:30px!important;line-height:1.15;min-height:35px;text-align:center}
       #website-like-status{display:block;visibility:visible!important;opacity:1!important;font-size:11px;color:#444;max-width:190px}
-      @media(max-width:600px){#website-like-widget{right:12px!important;bottom:12px!important;top:auto!important;left:auto!important;padding:9px 10px}#website-like-button{padding:9px 13px;font-size:12px}}
+      @media(max-width:600px){#website-like-widget{right:12px;bottom:12px;top:auto;left:auto;padding:9px 10px}#website-like-button{padding:9px 13px;font-size:12px}}
     </style>
     <div id="website-like-widget" aria-label="Like this website">
       <button id="website-like-button" type="button">♡ Like this website</button>
       <div style="display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;"><span id="website-like-count" aria-live="polite">67,569</span><span style="font-size:12px;font-weight:700;color:#333;letter-spacing:.3px;">TOTAL WEBSITE LIKES</span></div>
+<script id="draggable-website-like-widget">
+(() => {
+  const init = () => {
+    const card = document.getElementById("website-like-widget");
+    if (!card || card.dataset.dragReady === "yes") return;
+    card.dataset.dragReady = "yes";
+    let dragging = false, pointerId = null, startX = 0, startY = 0, originX = 0, originY = 0;
+
+    card.addEventListener("pointerdown", (event) => {
+      if (event.button !== undefined && event.button !== 0) return;
+      const target = event.target instanceof Element ? event.target : null;
+      if (target && target.closest("#website-like-button, a, input, select, textarea")) return;
+      const rect = card.getBoundingClientRect();
+      dragging = true;
+      pointerId = event.pointerId;
+      startX = event.clientX;
+      startY = event.clientY;
+      originX = rect.left;
+      originY = rect.top;
+      card.style.right = "auto";
+      card.style.bottom = "auto";
+      card.style.left = originX + "px";
+      card.style.top = originY + "px";
+      card.style.cursor = "grabbing";
+      try { card.setPointerCapture(pointerId); } catch (_) {}
+      event.preventDefault();
+    });
+
+    card.addEventListener("pointermove", (event) => {
+      if (!dragging || event.pointerId !== pointerId) return;
+      const maxX = Math.max(0, window.innerWidth - card.offsetWidth);
+      const maxY = Math.max(0, window.innerHeight - card.offsetHeight);
+      card.style.left = Math.max(0, Math.min(maxX, originX + event.clientX - startX)) + "px";
+      card.style.top = Math.max(0, Math.min(maxY, originY + event.clientY - startY)) + "px";
+    });
+
+    const stop = (event) => {
+      if (!dragging || (event && event.pointerId !== pointerId)) return;
+      dragging = false;
+      pointerId = null;
+      card.style.cursor = "grab";
+    };
+    card.addEventListener("pointerup", stop);
+    card.addEventListener("pointercancel", stop);
+    card.addEventListener("lostpointercapture", stop);
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+  else init();
+})();
+</script>
       <div id="website-like-status" aria-live="polite">Loading like button…</div>
     </div>
 
