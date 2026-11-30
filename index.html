@@ -2776,48 +2776,50 @@ main,header,footer,section,article,nav,.shell,.section{max-width:100%}
   function enableCardDragging() {
     const card = document.getElementById("website-like-widget");
     if (!card || card.dataset.dragReady === "yes") return;
-    if (card.parentElement !== document.documentElement) document.documentElement.appendChild(card);
+    if (card.parentElement !== document.body) document.body.appendChild(card);
     card.dataset.dragReady = "yes";
+
     Object.assign(card.style, {
       position: "fixed", right: "22px", bottom: "22px", top: "auto", left: "auto",
-      zIndex: "2147483647", cursor: "grab", touchAction: "none", userSelect: "none"
+      zIndex: "2147483647", touchAction: "none", userSelect: "none"
     });
 
-    let active = false, pointerId = null, x = 0, y = 0, left = 0, top = 0;
+    let dragging = false, pointerId = null, startX = 0, startY = 0, startLeft = 0, startTop = 0;
     card.addEventListener("pointerdown", event => {
-      const target = event.target instanceof Element ? event.target : event.target.parentElement;
+      const target = event.target instanceof Element ? event.target : null;
       if (target && target.closest("#website-like-button, a, input, select, textarea")) return;
       const rect = card.getBoundingClientRect();
-      active = true;
+      dragging = true;
       pointerId = event.pointerId;
-      x = event.clientX;
-      y = event.clientY;
-      left = rect.left;
-      top = rect.top;
+      startX = event.clientX;
+      startY = event.clientY;
+      startLeft = rect.left;
+      startTop = rect.top;
       card.style.right = "auto";
       card.style.bottom = "auto";
-      card.style.left = left + "px";
-      card.style.top = top + "px";
+      card.style.left = startLeft + "px";
+      card.style.top = startTop + "px";
       card.style.cursor = "grabbing";
-      try { card.setPointerCapture(pointerId); } catch (_) {}
       event.preventDefault();
     });
-    card.addEventListener("pointermove", event => {
-      if (!active || event.pointerId !== pointerId) return;
+
+    document.addEventListener("pointermove", event => {
+      if (!dragging || event.pointerId !== pointerId) return;
       const maxLeft = Math.max(0, window.innerWidth - card.offsetWidth);
       const maxTop = Math.max(0, window.innerHeight - card.offsetHeight);
-      card.style.left = Math.max(0, Math.min(maxLeft, left + event.clientX - x)) + "px";
-      card.style.top = Math.max(0, Math.min(maxTop, top + event.clientY - y)) + "px";
-    });
-    const finish = event => {
-      if (!active || (event && event.pointerId !== pointerId)) return;
-      active = false;
+      card.style.left = Math.max(0, Math.min(maxLeft, startLeft + event.clientX - startX)) + "px";
+      card.style.top = Math.max(0, Math.min(maxTop, startTop + event.clientY - startY)) + "px";
+      event.preventDefault();
+    }, { passive: false });
+
+    const stopDragging = event => {
+      if (!dragging || (event && event.pointerId !== pointerId)) return;
+      dragging = false;
       pointerId = null;
       card.style.cursor = "grab";
     };
-    card.addEventListener("pointerup", finish);
-    card.addEventListener("pointercancel", finish);
-    card.addEventListener("lostpointercapture", finish);
+    document.addEventListener("pointerup", stopDragging);
+    document.addEventListener("pointercancel", stopDragging);
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", enableCardDragging, { once: true });
