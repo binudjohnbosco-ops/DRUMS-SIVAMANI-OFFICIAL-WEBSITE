@@ -2771,61 +2771,7 @@ main,header,footer,section,article,nav,.shell,.section{max-width:100%}
       <div id="website-like-status" aria-live="polite">Loading like button…</div>
     </div>
 
-<script id="pin-website-like-widget">
-(() => {
-  function enableCardDragging() {
-    const card = document.getElementById("website-like-widget");
-    if (!card || card.dataset.dragReady === "yes") return;
-    if (card.parentElement !== document.body) document.body.appendChild(card);
-    card.dataset.dragReady = "yes";
 
-    Object.assign(card.style, {
-      position: "fixed", right: "22px", bottom: "22px", top: "auto", left: "auto",
-      zIndex: "2147483647", touchAction: "none", userSelect: "none"
-    });
-
-    let dragging = false, pointerId = null, startX = 0, startY = 0, startLeft = 0, startTop = 0;
-    card.addEventListener("pointerdown", event => {
-      const target = event.target instanceof Element ? event.target : null;
-      if (target && target.closest("#website-like-button, a, input, select, textarea")) return;
-      const rect = card.getBoundingClientRect();
-      dragging = true;
-      pointerId = event.pointerId;
-      startX = event.clientX;
-      startY = event.clientY;
-      startLeft = rect.left;
-      startTop = rect.top;
-      card.style.right = "auto";
-      card.style.bottom = "auto";
-      card.style.left = startLeft + "px";
-      card.style.top = startTop + "px";
-      card.style.cursor = "grabbing";
-      event.preventDefault();
-    });
-
-    document.addEventListener("pointermove", event => {
-      if (!dragging || event.pointerId !== pointerId) return;
-      const maxLeft = Math.max(0, window.innerWidth - card.offsetWidth);
-      const maxTop = Math.max(0, window.innerHeight - card.offsetHeight);
-      card.style.left = Math.max(0, Math.min(maxLeft, startLeft + event.clientX - startX)) + "px";
-      card.style.top = Math.max(0, Math.min(maxTop, startTop + event.clientY - startY)) + "px";
-      event.preventDefault();
-    }, { passive: false });
-
-    const stopDragging = event => {
-      if (!dragging || (event && event.pointerId !== pointerId)) return;
-      dragging = false;
-      pointerId = null;
-      card.style.cursor = "grab";
-    };
-    document.addEventListener("pointerup", stopDragging);
-    document.addEventListener("pointercancel", stopDragging);
-  }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", enableCardDragging, { once: true });
-  } else enableCardDragging();
-})();
-</script>
 
 <script id="website-like-firebase">
 (() => {
