@@ -142,11 +142,31 @@
             gap: 22px;
         }
 
+        .brand-lockup {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 0 0 auto;
+            min-width: 0;
+        }
+
+        .site-header .brand-lockup > img {
+            display: block;
+            width: 54px;
+            height: 54px;
+            object-fit: contain;
+            flex: 0 0 54px;
+        }
+
         .brand {
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: .2em;
+            display: inline-block;
+            font-size: 15px;
+            font-weight: 900;
+            letter-spacing: .16em;
+            line-height: 1.2;
             white-space: nowrap;
+            color: var(--ink, #14231d);
+            text-shadow: 0 0 14px rgba(110, 190, 145, .18);
         }
 
         .brand span {
@@ -1414,8 +1434,10 @@ table { max-width:100%; }
 
     <header class="site-header" style="background-color:lightgray;">
         <div class="shell top">
-            <img src="./siv own mus.avif" alt="">
-            <a class="brand" href="#home" aria-label="MAHALEELA 2 home">MAHALEELA 2</a>
+            <div class="brand-lockup">
+                <img src="./siv own mus.avif" alt="Main logo">
+                <a class="brand" href="#home" aria-label="MAHALEELA 2 home">MAHALEELA 2</a>
+            </div>
             <nav class="nav" id="nav" aria-label="Main navigation">
                 <a href="#story" style="border-radius: 10px;">The Artist</a>
                 <a href="#journey" style="border-radius: 10px;">Career</a>
