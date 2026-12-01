@@ -144,29 +144,74 @@
 
         .brand-lockup {
             display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 12px;
+            justify-content: center;
+            gap: 5px;
             flex: 0 0 auto;
-            min-width: 0;
+            min-width: 112px;
+            padding: 7px 0;
         }
 
         .site-header .brand-lockup > img {
             display: block;
-            width: 54px;
-            height: 54px;
+            width: 58px;
+            height: 48px;
             object-fit: contain;
-            flex: 0 0 54px;
+            flex: 0 0 auto;
+            filter: drop-shadow(0 4px 8px rgba(18, 48, 37, .18));
+            animation: logoFloat 4s ease-in-out infinite;
         }
 
         .brand {
-            display: inline-block;
-            font-size: 15px;
+            position: relative;
+            isolation: isolate;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 13px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,.82);
+            border-radius: 13px;
+            background: linear-gradient(120deg, #102c24, #23664c 48%, #102c24);
+            background-size: 220% 220%;
+            color: #fff !important;
+            font-size: 11px;
             font-weight: 900;
             letter-spacing: .16em;
-            line-height: 1.2;
+            line-height: 1.1;
             white-space: nowrap;
-            color: var(--ink, #14231d);
-            text-shadow: 0 0 14px rgba(110, 190, 145, .18);
+            text-decoration: none;
+            box-shadow: 0 5px 18px rgba(16, 62, 43, .25), inset 0 1px 0 rgba(255,255,255,.28);
+            animation: brandCardGlow 5s ease-in-out infinite, brandCardShimmer 7s linear infinite;
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .brand::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            top: -80%;
+            left: -55%;
+            width: 42%;
+            height: 260%;
+            transform: rotate(28deg);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent);
+            animation: brandSweep 4.5s ease-in-out infinite;
+        }
+
+        .brand:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 9px 24px rgba(16, 62, 43, .34), 0 0 18px rgba(92, 194, 139, .3);
+        }
+
+        @keyframes logoFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+        @keyframes brandCardGlow { 0%,100% { box-shadow: 0 5px 18px rgba(16,62,43,.22), 0 0 0 rgba(92,194,139,0); } 50% { box-shadow: 0 7px 23px rgba(16,62,43,.3), 0 0 15px rgba(92,194,139,.25); } }
+        @keyframes brandCardShimmer { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+        @keyframes brandSweep { 0%,15% { left: -60%; } 55%,100% { left: 140%; } }
+        @media (prefers-reduced-motion: reduce) {
+            .brand-lockup > img, .brand { animation: none !important; }
+            .brand::before { animation: none !important; }
         }
 
         .brand span {
@@ -1106,7 +1151,9 @@ table { max-width:100%; }
   .shell { width: min(100% - 32px, 560px); }
   .section { padding-block:54px; }
   .top { min-height:64px; gap:10px; }
-  .brand { font-size:10px; letter-spacing:.12em; white-space:normal; line-height:1.35; }
+  .brand-lockup{min-width:94px;gap:4px;padding:5px 0}
+  .site-header .brand-lockup > img{width:46px;height:39px}
+  .brand{font-size:9px;letter-spacing:.1em;padding:7px 9px}
   .menu { flex:0 0 42px; }
   .nav { top:64px; z-index:100; max-height:calc(100vh - 64px); overflow-y:auto; }
   .hero { display:grid; grid-template-columns:minmax(0,1fr); min-height:0; gap:24px; padding-block:42px; }
@@ -2735,7 +2782,9 @@ main,header,footer,section,article,nav,.shell,.section{max-width:100%}
   .section{padding:48px 0!important}
   .site-header{position:relative;width:100%!important}
   .top{width:100%;min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap}
-  .brand{font-size:10px;letter-spacing:.08em;white-space:normal;overflow-wrap:anywhere}
+  .brand-lockup{min-width:88px;gap:4px;padding:4px 0;flex:0 0 88px}
+  .site-header .brand-lockup > img{width:42px;height:36px}
+  .brand{font-size:8px;letter-spacing:.08em;white-space:nowrap;padding:7px 8px}
   .menu{display:block!important;flex:0 0 42px;width:42px;height:42px}
   .nav{display:none;position:absolute;left:0;right:0;top:100%;width:100%;max-height:75vh;overflow-y:auto;z-index:999;flex-direction:column;align-items:stretch;background:var(--paper,#edf2ec);padding:12px 16px}
   .nav.open{display:flex!important}
