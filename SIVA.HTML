@@ -1221,8 +1221,10 @@ table { max-width:100%; }
 
     <header class="site-header" style="background-color:lightgray;">
         <div class="shell top">
-            <img src="./siv own mus.avif" alt="">
-            <a class="brand" href="#home" aria-label="MAHALEELA 2 home">MAHALEELA 2</a>
+            <div class="brand-lockup">
+                <img src="./siv own mus.avif" alt="Main logo">
+                <a class="brand" href="#home" aria-label="MAHALEELA 2 home">MAHALEELA 2</a>
+            </div>
             <nav class="nav" id="nav" aria-label="Main navigation">
                 <a href="#story" style="border-radius: 10px;">The Artist</a>
                 <a href="#journey" style="border-radius: 10px;">Career</a>
@@ -2336,6 +2338,16 @@ main,header,footer,section,article,nav,.shell,.section{max-width:100%}
 </style>
 
 
-    </body>
+    <style id="maha-leela-header-final">
+header.site-header .shell.top .brand-lockup{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:16px!important;min-width:0!important;flex:0 1 auto!important;padding:7px 0!important}
+header.site-header .shell.top .brand-lockup>img{display:block!important;width:104px!important;height:86px!important;max-width:none!important;object-fit:contain!important;flex:0 0 104px!important}
+header.site-header .shell.top .brand{display:inline-flex!important;align-items:center!important;justify-content:center!important;position:relative!important;isolation:isolate!important;overflow:hidden!important;padding:13px 18px!important;border:1px solid rgba(255,255,255,.82)!important;border-radius:14px!important;background:linear-gradient(120deg,#102c24,#23664c 48%,#102c24)!important;background-size:220% 220%!important;color:#fff!important;font-size:13px!important;font-weight:900!important;letter-spacing:.15em!important;line-height:1.1!important;white-space:nowrap!important;box-shadow:0 5px 18px rgba(16,62,43,.25),inset 0 1px 0 rgba(255,255,255,.28)!important;animation:brandCardGlow 5s ease-in-out infinite,brandCardShimmer 7s linear infinite!important}
+header.site-header .shell.top .brand::before{content:""!important;position:absolute!important;z-index:-1!important;top:-80%!important;left:-55%!important;width:42%!important;height:260%!important;transform:rotate(28deg)!important;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent)!important;animation:brandSweep 4.5s ease-in-out infinite!important}
+@media(max-width:900px){header.site-header .shell.top .brand-lockup{gap:10px!important}header.site-header .shell.top .brand-lockup>img{width:78px!important;height:68px!important;flex-basis:78px!important}header.site-header .shell.top .brand{font-size:11px!important;padding:11px 13px!important}}
+@media(max-width:600px){header.site-header .shell.top{gap:5px!important}header.site-header .shell.top .brand-lockup{gap:7px!important;flex:0 1 auto!important}header.site-header .shell.top .brand-lockup>img{width:60px!important;height:54px!important;flex-basis:60px!important}header.site-header .shell.top .brand{font-size:9px!important;letter-spacing:.06em!important;padding:9px 9px!important}}
+@media(max-width:360px){header.site-header .shell.top .brand-lockup>img{width:49px!important;height:46px!important;flex-basis:49px!important}header.site-header .shell.top .brand{font-size:8px!important;padding:8px 7px!important}}
+@media(prefers-reduced-motion:reduce){header.site-header .shell.top .brand-lockup>img,header.site-header .shell.top .brand,header.site-header .shell.top .brand::before{animation:none!important}}
+</style>
+</body>
 
 </html>
